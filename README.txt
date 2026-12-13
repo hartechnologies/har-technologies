@@ -1,13 +1,10 @@
-TQ TECHNOLOGIES MULTI-PAGE WEBSITE — UPDATED
+TQ TECHNOLOGIES WEBSITE + CUSTOMER PORTAL PREVIEW
 
 Main pages:
-- index.html (Home)
-- services.html (all service categories with links)
-- about.html
-- portfolio.html
-- contact.html
+- index.html, services.html, about.html, portfolio.html, contact.html
+- portal.html (customer portal preview)
 
-Individual service detail pages:
+Individual service pages:
 - ai-solutions.html
 - web-development.html
 - business-automation.html
@@ -20,16 +17,12 @@ Individual service detail pages:
 Assets:
 - assets/style.css
 - assets/site.js
+- assets/portal.js
 
-Update your existing GitHub repository:
-1. Extract this ZIP on your computer.
-2. Upload/replace all files and folders in the ZIP at the ROOT of your existing tq-technologies repository.
-3. Preserve the assets folder structure.
-4. Commit changes to the main branch.
-5. GitHub Pages should redeploy automatically.
+PUBLISHING:
+Upload/replace the files and folders in this package at the ROOT of your existing GitHub Pages repository. Keep the assets folder intact, then commit to main.
 
-Important:
-- Confirm the WhatsApp number in assets/site.js before publishing. It is set to 923088207120 based on the number visible in your supplied Google Business Profile screenshot.
-- Portfolio examples are demonstration concepts, not completed client projects.
-- Service descriptions explain possible scope; confirm your actual capability, deliverables, pricing and timeline with each customer.
-- External hosting, paid tools, advertising spend and third-party integrations may have separate costs.
+IMPORTANT PORTAL SECURITY LIMITATION:
+The portal is a front-end preview only. GitHub Pages is static hosting. This package does NOT implement real account creation, password authentication, authorization, private customer data storage, file uploads or a secure database. The sample dashboard uses fictional demonstration data. Do not collect passwords or confidential customer information. Before using real customer accounts, connect a trusted authentication and database backend (for example, Supabase or Firebase), configure access rules so each customer can only see their own records, and test security before launch.
+
+The access request form opens WhatsApp with a prefilled message; the customer must review and send it. Confirm the business WhatsApp number in assets/site.js and assets/portal.js before publishing.

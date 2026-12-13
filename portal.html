@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Customer project portal for TQ Technologies."><meta name="theme-color" content="#101114"><title>Client Portal | TQ Technologies</title>
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<div class="top"><div class="wrap"><nav>
+<a class="brand" href="index.html"><span>TQ</span> TECHNOLOGIES</a>
+<div class="links"><a href="index.html" data-page="index">Home</a><a href="services.html" data-page="services">Services</a><a href="about.html" data-page="about">About</a><a href="portfolio.html" data-page="portfolio">Portfolio</a><a href="contact.html" data-page="contact">Contact</a><a class="portal-nav" href="portal.html" data-page="portal">Client Portal</a></div>
+<a class="btn" href="contact.html">Request a quote</a></nav></div></div>
+<main>
+<header class="portal-hero"><div class="wrap"><div class="eyebrow">TQ Technologies / Client area</div><h1>Your projects. <span>In one place.</span></h1><p class="lead">A simple place to review project updates, share requirements and contact our team.</p></div></header>
+<section style="padding-top:30px"><div class="wrap">
+<div id="accessView" class="contact-grid">
+ <div class="portal-main-card"><div class="eyebrow">Customer access</div><h2>Welcome to your client portal.</h2><p class="sub">Request portal access from TQ Technologies. Once a secure account system is connected, customers will be able to sign in here to view their own project information.</p><div class="notice" style="margin-top:18px">Preview version: secure sign-in and private project storage are not active yet. Do not enter passwords, payment details or confidential information on this preview.</div><div class="actions"><button class="btn" id="demoBtn" type="button">Explore sample dashboard</button><a class="btn secondary" href="contact.html">Start a project</a></div></div>
+ <div class="portal-main-card"><div class="eyebrow">Request access</div><h2>Get portal access</h2><p class="sub">Send a request and our team can follow up to arrange customer access.</p><form id="accessForm" class="portal-form"><label for="clientName">Your name</label><input id="clientName" required placeholder="Full name"><label for="clientEmail">Email address</label><input id="clientEmail" type="email" required placeholder="you@example.com"><label for="clientBusiness">Business / organization (optional)</label><input id="clientBusiness" placeholder="Business name"><button class="btn" type="submit">Request access via WhatsApp</button><p class="portal-note">This opens a prefilled WhatsApp message for you to review and send. No account is created automatically.</p></form></div>
+</div>
+<div id="dashboardView" class="portal-hidden">
+ <div class="portal-shell">
+  <aside class="portal-side"><div class="eyebrow" style="padding:8px 12px">Sample workspace</div><button class="active" data-tab="overview">Overview</button><button data-tab="projects">My projects</button><button data-tab="updates">Project updates</button><button data-tab="support">Contact support</button><button id="exitDemo">Exit preview</button></aside>
+  <div class="portal-main-card">
+   <div id="tab-overview"><div class="eyebrow">Customer dashboard · sample data</div><h2>Welcome, Alex.</h2><p class="sub">Here is an example of what a customer workspace could look like.</p><div class="portal-stats"><div class="portal-stat"><span class="portal-note">Active projects</span><strong>2</strong><span class="portal-note">Sample only</span></div><div class="portal-stat"><span class="portal-note">Pending approvals</span><strong>1</strong><span class="portal-note">Sample only</span></div><div class="portal-stat"><span class="portal-note">Open support requests</span><strong>0</strong><span class="portal-note">Sample only</span></div></div>
+   <h3>Recent project</h3><div class="portal-project"><div class="portal-project-head"><strong>Business website refresh</strong><span class="status">In progress · sample</span></div><p class="portal-note">A sample project card showing status and progress.</p><div class="portal-progress"><span style="width:65%"></span></div><div class="portal-note">Illustrative progress: 65%</div></div>
+   <div class="portal-project"><div class="portal-project-head"><strong>Workflow automation review</strong><span class="status">Planning · sample</span></div><p class="portal-note">Requirements review and proposed workflow mapping.</p><div class="portal-progress"><span style="width:25%"></span></div><div class="portal-note">Illustrative progress: 25%</div></div></div>
+   <div id="tab-projects" class="portal-hidden"><div class="eyebrow">Workspace</div><h2>My projects</h2><p class="sub">These are demonstration records, not real client projects.</p><div class="portal-project"><strong>Business website refresh</strong><p class="portal-note">Reference: DEMO-001 · Status: In progress · Next step: Review page structure.</p></div><div class="portal-project"><strong>Workflow automation review</strong><p class="portal-note">Reference: DEMO-002 · Status: Planning · Next step: Confirm process requirements.</p></div></div>
+   <div id="tab-updates" class="portal-hidden"><div class="eyebrow">Activity</div><h2>Project updates</h2><div class="portal-project"><strong>Example update · Requirements received</strong><p class="portal-note">A sample timeline entry showing how project communication may appear.</p></div><div class="portal-project"><strong>Example update · Scope review scheduled</strong><p class="portal-note">A sample update. No actual customer activity is stored in this preview.</p></div></div>
+   <div id="tab-support" class="portal-hidden"><div class="eyebrow">Need assistance?</div><h2>Contact support</h2><p class="sub">For a real project enquiry or support request, contact TQ Technologies.</p><div class="actions"><a class="btn" href="contact.html">Open contact form</a><a class="btn secondary" href="https://wa.me/923088207120" target="_blank" rel="noopener">WhatsApp support</a></div></div>
+  </div>
+ </div>
+ <p class="portal-note" style="margin-top:18px">Preview only: sample customer name, project names, statuses and progress are fictional. This preview does not authenticate users or store private customer records.</p>
+</div>
+</div></section></main>
+<footer><div class="wrap foot"><span>© <span class="year"></span> TQ Technologies. All rights reserved.</span><span>Digital Solutions for a Smarter World</span></div></footer>
+<script src="assets/site.js"></script><script src="assets/portal.js"></script>
+</body></html>

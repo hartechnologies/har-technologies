@@ -7,7 +7,7 @@ Pages:
 - portfolio.html
 - contact.html
 Assets:
-- assets/style.css
+assets/style.css
 - assets/site.js
 
 GitHub Pages update:

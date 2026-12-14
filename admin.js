@@ -55,6 +55,7 @@ function renderProjects() {
       }
       if(field==="due_date" && value==="") value=null;
       const payload={[field]:value,updated_at:new Date().toISOString()};
+      if(field==="status" && value==="completed") payload.progress=100;
       const {error}=await db.from("projects").update(payload).eq("id",id);
       if(error){note("Could not update project: "+error.message,"error");await load();return;}
       const row=projects.find(x=>x.id===id); if(row) row[field]=value;
@@ -115,6 +116,7 @@ $("projectForm").addEventListener("submit",async e=>{
       priority:$("priority").value,due_date:$("dueDate").value||null,
       progress:Number($("progress").value||0)
     };
+    if(payload.status==="completed") payload.progress=100;
     if(!payload.client_id)throw new Error("Choose a customer first.");
     if(!payload.title)throw new Error("Enter a project title.");
     if(!Number.isInteger(payload.progress)||payload.progress<0||payload.progress>100)throw new Error("Progress must be between 0 and 100.");

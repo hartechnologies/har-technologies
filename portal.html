@@ -178,6 +178,9 @@
               <label for="projectDescription">Description</label><textarea id="projectDescription" rows="3" maxlength="3000" placeholder="Project scope and next steps"></textarea>
               <label for="projectStatus">Initial status</label>
               <select id="projectStatus"><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="review">Review</option><option value="completed">Completed</option></select>
+              <label for="projectPriority">Priority</label><select id="projectPriority"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select>
+              <label for="projectDueDate">Due date</label><input id="projectDueDate" type="date">
+              <label for="projectProgress">Initial progress (%)</label><input id="projectProgress" type="number" min="0" max="100" value="0">
               <button class="portal-btn" type="submit">Create project</button>
             </form>
             <div class="portal-divider"></div>

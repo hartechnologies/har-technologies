@@ -65,6 +65,9 @@
     const priority = project.priority || "normal";
     const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
     const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
+    const priority = project.priority || "normal";
+    const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
+    const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
     const owner = admin && project.profiles?.email
       ? `<div class="portal-note">Customer: ${escapeHTML(project.profiles.email)}</div>` : "";
     const statusControl = admin ? `
@@ -151,6 +154,46 @@
     }).join("");
   }
 
+
+  async function loadActivity() {
+    const list = $("activityList");
+    if (!list) return;
+    const ids = projectsCache.map(project => project.id);
+    if (!ids.length) {
+      list.innerHTML = '<div class="portal-empty">Project activity will appear here after a project is assigned to your account.</div>';
+      return;
+    }
+    list.innerHTML = '<div class="portal-empty">Loading project activity…</div>';
+    const { data, error } = await client.from("project_activity")
+      .select("id, project_id, actor_id, event_type, details, created_at")
+      .in("project_id", ids)
+      .order("created_at", { ascending: false }).limit(100);
+    if (error) {
+      list.innerHTML = `<div class="portal-error">${escapeHTML(error.message)}</div>`;
+      return;
+    }
+    const label = item => {
+      const d = item.details || {};
+      switch (item.event_type) {
+        case "project_created": return `Project created: ${d.title || "New project"} · ${d.status || "pending"} · ${d.priority || "normal"} priority`;
+        case "status_changed": return `Status changed: ${d.from || "—"} → ${d.to || "—"}`;
+        case "progress_changed": return `Progress changed: ${d.from ?? 0}% → ${d.to ?? 0}%`;
+        case "priority_changed": return `Priority changed: ${d.from || "—"} → ${d.to || "—"}`;
+        case "due_date_changed": return `Due date changed: ${d.from || "Not set"} → ${d.to || "Not set"}`;
+        case "message_sent": return "A project message was sent.";
+        default: return "Project activity recorded.";
+      }
+    };
+    list.innerHTML = (data || []).map(item => {
+      const project = projectsCache.find(p => p.id === item.project_id);
+      return `<article class="portal-message">
+        <strong>${escapeHTML(project?.title || "Project")}</strong>
+        <p>${escapeHTML(label(item))}</p>
+        <small>${escapeHTML(niceDate(item.created_at))}</small>
+      </article>`;
+    }).join("") || '<div class="portal-empty">No activity recorded yet.</div>';
+  }
+
   async function loadNotifications() {
     const list = $("notificationsList");
     list.innerHTML = '<div class="portal-empty">Loading notifications...</div>';
@@ -227,7 +270,7 @@
     $("messageForm").querySelector("button").disabled = projects.length === 0;
 
     if (currentProfile.role === "admin") await loadAdminData();
-    await Promise.all([loadMessages(), loadNotifications()]);
+    await Promise.all([loadMessages(), loadNotifications(), loadActivity()]);
   }
 
   async function showWorkspace(user) {
@@ -320,6 +363,7 @@
       }
       setActiveTab(tab);
       if (tab === "messages") await loadMessages();
+      if (tab === "activity") await loadActivity();
       if (tab === "notifications") await loadNotifications();
       if (tab === "admin") await loadAdminData();
     });

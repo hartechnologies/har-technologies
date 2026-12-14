@@ -62,6 +62,9 @@
     const title = escapeHTML(project.title);
     const description = escapeHTML(project.description || "No description provided.");
     const status = statusNames[project.status] || "Pending";
+    const priority = project.priority || "normal";
+    const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
+    const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
     const owner = admin && project.profiles?.email
       ? `<div class="portal-note">Customer: ${escapeHTML(project.profiles.email)}</div>` : "";
     const statusControl = admin ? `
@@ -73,7 +76,9 @@
     return `<article class="portal-project">
       <div class="portal-project-head"><strong>${title}</strong><span class="portal-status">${escapeHTML(status)}</span></div>
       ${owner}<p class="portal-note">${description}</p>
-      <div class="portal-note">Created: ${escapeHTML(niceDate(project.created_at))}</div>
+      <div class="portal-note">Created: ${escapeHTML(niceDate(project.created_at))} · Priority: ${escapeHTML(priority[0].toUpperCase()+priority.slice(1))} · Due: ${escapeHTML(dueDate)}</div>
+      <div class="portal-note" style="margin-top:10px">Progress: ${progress}%</div>
+      <div style="height:8px;background:#30333b;border-radius:99px;overflow:hidden;margin-top:6px"><div style="width:${progress}%;height:100%;background:linear-gradient(90deg,#bd8d35,#f0d184);border-radius:99px"></div></div>
       ${statusControl}
     </article>`;
   }
@@ -88,7 +93,7 @@
 
   async function loadProjects() {
     let query = client.from("projects")
-      .select("id, client_id, title, description, status, created_at, updated_at")
+      .select("id, client_id, title, description, status, priority, due_date, progress, created_at, updated_at")
       .order("created_at", { ascending: false });
     if (currentProfile.role !== "admin") query = query.eq("client_id", currentUser.id);
     const { data, error } = await query;
@@ -144,6 +149,46 @@
         <small>${escapeHTML(niceDate(message.created_at))}${message.sender_id === currentUser.id ? " · You" : " · TQ Technologies / customer"}</small>
       </article>`;
     }).join("");
+  }
+
+
+  async function loadActivity() {
+    const list = $("activityList");
+    if (!list) return;
+    const ids = projectsCache.map(project => project.id);
+    if (!ids.length) {
+      list.innerHTML = '<div class="portal-empty">Project activity will appear here after a project is assigned to your account.</div>';
+      return;
+    }
+    list.innerHTML = '<div class="portal-empty">Loading project activity…</div>';
+    const { data, error } = await client.from("project_activity")
+      .select("id, project_id, actor_id, event_type, details, created_at")
+      .in("project_id", ids)
+      .order("created_at", { ascending: false }).limit(100);
+    if (error) {
+      list.innerHTML = `<div class="portal-error">${escapeHTML(error.message)}</div>`;
+      return;
+    }
+    const label = item => {
+      const d = item.details || {};
+      switch (item.event_type) {
+        case "project_created": return `Project created: ${d.title || "New project"} · ${d.status || "pending"} · ${d.priority || "normal"} priority`;
+        case "status_changed": return `Status changed: ${d.from || "—"} → ${d.to || "—"}`;
+        case "progress_changed": return `Progress changed: ${d.from ?? 0}% → ${d.to ?? 0}%`;
+        case "priority_changed": return `Priority changed: ${d.from || "—"} → ${d.to || "—"}`;
+        case "due_date_changed": return `Due date changed: ${d.from || "Not set"} → ${d.to || "Not set"}`;
+        case "message_sent": return "A project message was sent.";
+        default: return "Project activity recorded.";
+      }
+    };
+    list.innerHTML = (data || []).map(item => {
+      const project = projectsCache.find(p => p.id === item.project_id);
+      return `<article class="portal-message">
+        <strong>${escapeHTML(project?.title || "Project")}</strong>
+        <p>${escapeHTML(label(item))}</p>
+        <small>${escapeHTML(niceDate(item.created_at))}</small>
+      </article>`;
+    }).join("") || '<div class="portal-empty">No activity recorded yet.</div>';
   }
 
   async function loadNotifications() {
@@ -222,7 +267,7 @@
     $("messageForm").querySelector("button").disabled = projects.length === 0;
 
     if (currentProfile.role === "admin") await loadAdminData();
-    await Promise.all([loadMessages(), loadNotifications()]);
+    await Promise.all([loadMessages(), loadNotifications(), loadActivity()]);
   }
 
   async function showWorkspace(user) {
@@ -315,6 +360,7 @@
       }
       setActiveTab(tab);
       if (tab === "messages") await loadMessages();
+      if (tab === "activity") await loadActivity();
       if (tab === "notifications") await loadNotifications();
       if (tab === "admin") await loadAdminData();
     });
@@ -361,8 +407,13 @@
       const title = $("projectTitle").value.trim();
       const description = $("projectDescription").value.trim();
       const status = $("projectStatus").value;
+      const priority = $("projectPriority").value;
+      const due_date = $("projectDueDate").value || null;
+      let progress = Number($("projectProgress").value || 0);
+      if (status === "completed") progress = 100;
+      if (!Number.isInteger(progress) || progress < 0 || progress > 100) throw new Error("Progress must be between 0 and 100.");
       const { data, error } = await client.from("projects").insert({
-        client_id: clientId, title, description, status
+        client_id: clientId, title, description, status, priority, due_date, progress
       }).select("id").single();
       if (error) throw error;
 
@@ -389,8 +440,10 @@
     const projectId = select.dataset.statusProject;
     const newStatus = select.value;
     const project = projectsCache.find((item) => item.id === projectId);
+    const updatePayload = { status: newStatus, updated_at: new Date().toISOString() };
+    if (newStatus === "completed") updatePayload.progress = 100;
     const { error } = await client.from("projects")
-      .update({ status: newStatus, updated_at: new Date().toISOString() })
+      .update(updatePayload)
       .eq("id", projectId);
     if (error) {
       showStatus(error.message, "error");

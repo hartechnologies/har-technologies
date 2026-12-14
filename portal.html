@@ -116,6 +116,7 @@
           <button class="active" data-portal-tab="overview">Overview</button>
           <button data-portal-tab="projects">My projects</button>
           <button data-portal-tab="messages">Messages</button>
+          <button data-portal-tab="activity">Project activity</button>
           <button data-portal-tab="notifications">Notifications</button>
           <button data-portal-tab="account">Account</button>
           <button id="adminNav" data-portal-tab="admin" class="portal-hidden">Admin panel</button>
@@ -153,6 +154,12 @@
             <div id="messagesList" class="portal-list portal-section"></div>
           </section>
 
+          <section id="view-activity" class="portal-tab portal-hidden">
+            <div class="eyebrow">Project history</div><h2>Project activity</h2>
+            <p class="portal-muted">A timeline of project creation, status, progress, priority, due-date and message updates.</p>
+            <div id="activityList" class="portal-list"></div>
+          </section>
+
           <section id="view-notifications" class="portal-tab portal-hidden">
             <div class="eyebrow">Updates</div><h2>Notifications</h2><div id="notificationsList" class="portal-list"></div>
           </section>
@@ -178,6 +185,9 @@
               <label for="projectDescription">Description</label><textarea id="projectDescription" rows="3" maxlength="3000" placeholder="Project scope and next steps"></textarea>
               <label for="projectStatus">Initial status</label>
               <select id="projectStatus"><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="review">Review</option><option value="completed">Completed</option></select>
+              <label for="projectPriority">Priority</label><select id="projectPriority"><option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select>
+              <label for="projectDueDate">Due date</label><input id="projectDueDate" type="date">
+              <label for="projectProgress">Initial progress (%)</label><input id="projectProgress" type="number" min="0" max="100" value="0">
               <button class="portal-btn" type="submit">Create project</button>
             </form>
             <div class="portal-divider"></div>

@@ -368,7 +368,8 @@
       const status = $("projectStatus").value;
       const priority = $("projectPriority").value;
       const due_date = $("projectDueDate").value || null;
-      const progress = Number($("projectProgress").value || 0);
+      let progress = Number($("projectProgress").value || 0);
+      if (status === "completed") progress = 100;
       if (!Number.isInteger(progress) || progress < 0 || progress > 100) throw new Error("Progress must be between 0 and 100.");
       const { data, error } = await client.from("projects").insert({
         client_id: clientId, title, description, status, priority, due_date, progress
@@ -398,8 +399,10 @@
     const projectId = select.dataset.statusProject;
     const newStatus = select.value;
     const project = projectsCache.find((item) => item.id === projectId);
+    const updatePayload = { status: newStatus, updated_at: new Date().toISOString() };
+    if (newStatus === "completed") updatePayload.progress = 100;
     const { error } = await client.from("projects")
-      .update({ status: newStatus, updated_at: new Date().toISOString() })
+      .update(updatePayload)
       .eq("id", projectId);
     if (error) {
       showStatus(error.message, "error");

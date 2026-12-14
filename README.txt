@@ -1,28 +1,17 @@
-TQ TECHNOLOGIES WEBSITE + CUSTOMER PORTAL PREVIEW
+TQ TECHNOLOGIES ADMIN DASHBOARD
+Upload admin.html to the repository root.
+Upload assets/admin.js into your existing assets/ folder.
+Keep your existing assets/style.css and portal.html.
 
-Main pages:
-- index.html, services.html, about.html, portfolio.html, contact.html
-- portal.html (customer portal preview)
+Then commit to main and open:
+https://tqtechnologies7-boop.github.io/tq-technologies/admin.html
 
-Individual service pages:
-- ai-solutions.html
-- web-development.html
-- business-automation.html
-- digital-marketing.html
-- graphic-design.html
-- video-production.html
-- software-development.html
-- it-solutions.html
+Expected existing Supabase tables/columns:
+profiles(id, full_name, email, phone, role) with role values admin/client
+projects(id, client_id, title, description, status, created_at)
+project_messages(id, project_id, sender_id, message, created_at)
+Project status values: pending, in_progress, review, completed.
 
-Assets:
-- assets/style.css
-- assets/site.js
-- assets/portal.js
-
-PUBLISHING:
-Upload/replace the files and folders in this package at the ROOT of your existing GitHub Pages repository. Keep the assets folder intact, then commit to main.
-
-IMPORTANT PORTAL SECURITY LIMITATION:
-The portal is a front-end preview only. GitHub Pages is static hosting. This package does NOT implement real account creation, password authentication, authorization, private customer data storage, file uploads or a secure database. The sample dashboard uses fictional demonstration data. Do not collect passwords or confidential customer information. Before using real customer accounts, connect a trusted authentication and database backend (for example, Supabase or Firebase), configure access rules so each customer can only see their own records, and test security before launch.
-
-The access request form opens WhatsApp with a prefilled message; the customer must review and send it. Confirm the business WhatsApp number in assets/site.js and assets/portal.js before publishing.
+The admin page requires a signed-in Supabase user whose profiles.role is exactly 'admin'.
+The website uses the publishable key only. Never put a service_role key in frontend code.
+Keep Row Level Security enabled and ensure admin-only policies protect management operations.

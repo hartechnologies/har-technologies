@@ -65,9 +65,6 @@
     const priority = project.priority || "normal";
     const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
     const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
-    const priority = project.priority || "normal";
-    const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
-    const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
     const owner = admin && project.profiles?.email
       ? `<div class="portal-note">Customer: ${escapeHTML(project.profiles.email)}</div>` : "";
     const statusControl = admin ? `

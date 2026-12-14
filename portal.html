@@ -116,6 +116,7 @@
           <button class="active" data-portal-tab="overview">Overview</button>
           <button data-portal-tab="projects">My projects</button>
           <button data-portal-tab="messages">Messages</button>
+          <button data-portal-tab="activity">Project activity</button>
           <button data-portal-tab="notifications">Notifications</button>
           <button data-portal-tab="account">Account</button>
           <button id="adminNav" data-portal-tab="admin" class="portal-hidden">Admin panel</button>
@@ -151,6 +152,12 @@
               <button class="portal-btn" type="submit">Send message</button>
             </form>
             <div id="messagesList" class="portal-list portal-section"></div>
+          </section>
+
+          <section id="view-activity" class="portal-tab portal-hidden">
+            <div class="eyebrow">Project history</div><h2>Project activity</h2>
+            <p class="portal-muted">A timeline of project creation, status, progress, priority, due-date and message updates.</p>
+            <div id="activityList" class="portal-list"></div>
           </section>
 
           <section id="view-notifications" class="portal-tab portal-hidden">

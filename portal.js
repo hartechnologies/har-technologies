@@ -62,6 +62,9 @@
     const title = escapeHTML(project.title);
     const description = escapeHTML(project.description || "No description provided.");
     const status = statusNames[project.status] || "Pending";
+    const priority = project.priority || "normal";
+    const progress = Math.max(0, Math.min(100, Number(project.progress || 0)));
+    const dueDate = project.due_date ? niceDate(project.due_date) : "Not set";
     const owner = admin && project.profiles?.email
       ? `<div class="portal-note">Customer: ${escapeHTML(project.profiles.email)}</div>` : "";
     const statusControl = admin ? `
@@ -73,7 +76,9 @@
     return `<article class="portal-project">
       <div class="portal-project-head"><strong>${title}</strong><span class="portal-status">${escapeHTML(status)}</span></div>
       ${owner}<p class="portal-note">${description}</p>
-      <div class="portal-note">Created: ${escapeHTML(niceDate(project.created_at))}</div>
+      <div class="portal-note">Created: ${escapeHTML(niceDate(project.created_at))} · Priority: ${escapeHTML(priority[0].toUpperCase()+priority.slice(1))} · Due: ${escapeHTML(dueDate)}</div>
+      <div class="portal-note" style="margin-top:10px">Progress: ${progress}%</div>
+      <div style="height:8px;background:#30333b;border-radius:99px;overflow:hidden;margin-top:6px"><div style="width:${progress}%;height:100%;background:linear-gradient(90deg,#bd8d35,#f0d184);border-radius:99px"></div></div>
       ${statusControl}
     </article>`;
   }
@@ -88,7 +93,7 @@
 
   async function loadProjects() {
     let query = client.from("projects")
-      .select("id, client_id, title, description, status, created_at, updated_at")
+      .select("id, client_id, title, description, status, priority, due_date, progress, created_at, updated_at")
       .order("created_at", { ascending: false });
     if (currentProfile.role !== "admin") query = query.eq("client_id", currentUser.id);
     const { data, error } = await query;
@@ -361,8 +366,12 @@
       const title = $("projectTitle").value.trim();
       const description = $("projectDescription").value.trim();
       const status = $("projectStatus").value;
+      const priority = $("projectPriority").value;
+      const due_date = $("projectDueDate").value || null;
+      const progress = Number($("projectProgress").value || 0);
+      if (!Number.isInteger(progress) || progress < 0 || progress > 100) throw new Error("Progress must be between 0 and 100.");
       const { data, error } = await client.from("projects").insert({
-        client_id: clientId, title, description, status
+        client_id: clientId, title, description, status, priority, due_date, progress
       }).select("id").single();
       if (error) throw error;
 

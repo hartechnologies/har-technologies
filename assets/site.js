@@ -1,7 +1,7 @@
 document.querySelectorAll(".year").forEach(el=>el.textContent=new Date().getFullYear());
 const routeNames=new Set(["services","about","portfolio","contact","client-portal","admin"]);
 const routeParts=location.pathname.split("/").filter(Boolean);
-if(routeParts.length>1 && !routeNames.has(routeParts[0])) routeParts.shift();
+if(routeParts.length && !routeNames.has(routeParts[0])) routeParts.shift();
 const current=routeParts[0]||"index";
 const activePage=current==="client-portal"?"portal":current;
 document.querySelectorAll("[data-page]").forEach(a=>{if(a.dataset.page===activePage)a.classList.add("active")});

@@ -12,10 +12,16 @@
 .updates-hero{padding:72px 0 44px;background:radial-gradient(ellipse at 78% 12%,rgba(218,190,132,.22),transparent 34%),linear-gradient(135deg,#fbfaf7,#f5f6f8)}
 .updates-intro{max-width:760px}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.post-card{scroll-margin-top:105px;padding:24px;border:1px solid #e7e8eb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(25,27,34,.045)}
-.post-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;margin:-24px -24px 20px;border-radius:18px 18px 0 0;background:#f3f4f5}
-.post-cover img{display:block;width:100%;height:100%;object-fit:cover}
-.post-cover-brand img{object-fit:contain;padding:25px;background:#fff}
+.post-card{scroll-margin-top:105px;padding:0;border:1px solid #e7e8eb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(25,27,34,.045);overflow:hidden;display:flex;flex-direction:column}
+.post-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;margin:0;background:#edf0f2}
+.post-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.post-card:hover .post-cover img{transform:scale(1.025)}
+.post-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.post-card h2{font-size:1.34rem;margin:15px 0 9px;line-height:1.25;letter-spacing:-.025em;color:#171a20}
+.post-excerpt{color:#596270;margin:0 0 10px;line-height:1.68;font-size:.98rem}
+.post-caption-details{margin-top:8px;border-top:1px solid #eceef1}
+.post-caption-details summary{cursor:pointer;padding:12px 0 2px;color:#745421;font-size:.9rem;font-weight:800;list-style-position:inside}
+.post-caption{padding:14px;border-radius:12px;background:#f7f7f8;color:#353b45;line-height:1.75;font-size:.94rem;margin-top:9px}
 .photo-credit{position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:7px;background:rgba(16,18,22,.76);color:#fff!important;font-size:.68rem;line-height:1.2;text-decoration:none}
 .photo-credit:hover{background:rgba(16,18,22,.92)}
 .post-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -30,7 +36,7 @@
 .post-actions .post-enquire{border-color:#e7d8b9;color:#745421;background:#fffaf1}
 .post-actions button:hover,.post-actions a:hover{transform:translateY(-1px)}
 .copy-feedback{min-height:1.3em;margin-top:8px;color:#387454;font-size:.78rem}
-@media(max-width:720px){.post-grid{grid-template-columns:1fr}.post-card{padding:19px}.post-cover{margin:-19px -19px 17px}.updates-hero{padding:55px 0 35px}}
+@media(max-width:720px){.post-grid{grid-template-columns:1fr}.post-body{padding:18px}.post-card h2{font-size:1.2rem}.updates-hero{padding:55px 0 35px}}
 </style>
 </head>
 <body class="public-site">
@@ -54,112 +60,130 @@
 <div class="section-head"><div class="eyebrow">Post library</div><h2>HAR updates and service spotlights.</h2><p class="sub">A collection of introductory and service-focused posts for customers and social channels. Demonstration copy is not a claim of completed client work or guaranteed outcomes.</p></div>
 <div class="post-grid">
 <article class="post-card" id="har-introduction">
-  <figure class="post-cover post-cover-brand"><img src="../assets/har-logo.svg" alt="H.A.R. Technologies monogram" loading="lazy" decoding="async"></figure>
+  <figure class="post-cover"><img src="https://images.pexels.com/photos/3183174/pexels-photo-3183174.jpeg?cs=srgb&amp;dl=pexels-fauxels-3183174.jpg&amp;fm=jpg" alt="A team reviewing business ideas and analytics around a laptop" loading="lazy" decoding="async"><a class="photo-credit" href="https://www.pexels.com/photo/photo-of-person-using-laptop-3183174/" target="_blank" rel="noopener">Photo: fauxels / Pexels</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Brand announcement</span><span class="post-number">01</span></div>
   <h2>A new chapter: introducing HAR Technologies</h2>
   <p class="post-excerpt">A refreshed identity built around useful technology, creative thinking and practical digital work.</p>
-  <div class="post-caption" id="caption-har-introduction">A new chapter begins. Welcome to HAR Technologies — Haidar Ali Renaissance Technologies. Our identity reflects a belief in renewal, learning and purposeful progress. We help businesses turn ideas into practical digital solutions, from websites and custom software to AI, automation and creative services. One partner, eight service areas, and a clear process from first conversation to delivery.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-har-introduction">A new chapter begins. Welcome to HAR Technologies — Haidar Ali Renaissance Technologies. Our identity reflects a belief in renewal, learning and purposeful progress. We help businesses turn ideas into practical digital solutions, from websites and custom software to AI, automation and creative services. One partner, eight service areas, and a clear process from first conversation to delivery.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="har-introduction">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=A%20new%20chapter%3A%20introducing%20HAR%20Technologies%0A%0AA%20new%20chapter%20begins.%20Welcome%20to%20HAR%20Technologies%20%E2%80%94%20Haidar%20Ali%20Renaissance%20Technologies.%20Our%20identity%20reflects%20a%20belief%20in%20renewal%2C%20learning%20and%20purposeful%20progress.%20We%20help%20businesses%20turn%20ideas%20into%20practical%20digital%20solutions%2C%20from%20websites%20and%20custom%20software%20to%20AI%2C%20automation%20and%20creative%20services.%20One%20partner%2C%20eight%20service%20areas%2C%20and%20a%20clear%20process%20from%20first%20conversation%20to%20delivery.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23har-introduction" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Explore HAR Technologies ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="it-technical-solutions">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1762163516269-3c143e04175c?auto=format&fit=crop&w=1400&q=85" alt="Server rack with green status lights" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0" target="_blank" rel="noopener">Photo: Domaintechnik / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">02</span></div>
   <h2>Technology support that keeps work moving</h2>
   <p class="post-excerpt">Technical guidance, troubleshooting, website maintenance and deployment support.</p>
-  <div class="post-caption" id="caption-it-technical-solutions">When technology gets in the way, clear support matters. HAR Technologies offers IT and technical assistance for digital projects, including troubleshooting, website maintenance, deployment guidance and practical technical reviews. We start by understanding the issue, the environment and the outcome you need — then agree on a realistic scope.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-it-technical-solutions">When technology gets in the way, clear support matters. HAR Technologies offers IT and technical assistance for digital projects, including troubleshooting, website maintenance, deployment guidance and practical technical reviews. We start by understanding the issue, the environment and the outcome you need — then agree on a realistic scope.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="it-technical-solutions">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Technology%20support%20that%20keeps%20work%20moving%0A%0AWhen%20technology%20gets%20in%20the%20way%2C%20clear%20support%20matters.%20HAR%20Technologies%20offers%20IT%20and%20technical%20assistance%20for%20digital%20projects%2C%20including%20troubleshooting%2C%20website%20maintenance%2C%20deployment%20guidance%20and%20practical%20technical%20reviews.%20We%20start%20by%20understanding%20the%20issue%2C%20the%20environment%20and%20the%20outcome%20you%20need%20%E2%80%94%20then%20agree%20on%20a%20realistic%20scope.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23it-technical-solutions" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss an IT requirement ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="custom-software">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1400&q=85" alt="Laptop displaying source code in a developer workspace" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/laptop-computer-showing-codes-zE007SNgcdE" target="_blank" rel="noopener">Photo: AltumCode / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">03</span></div>
   <h2>Software shaped around the way your business works</h2>
   <p class="post-excerpt">Custom web applications, dashboards and management tools planned around real workflows.</p>
-  <div class="post-caption" id="caption-custom-software">Off-the-shelf tools do not always match the way a business operates. HAR Technologies helps plan and build custom software concepts such as web applications, dashboards and management systems. We begin with your workflow, user roles and essential features, then define the scope, security needs and delivery stages before development.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-custom-software">Off-the-shelf tools do not always match the way a business operates. HAR Technologies helps plan and build custom software concepts such as web applications, dashboards and management systems. We begin with your workflow, user roles and essential features, then define the scope, security needs and delivery stages before development.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="custom-software">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Software%20shaped%20around%20the%20way%20your%20business%20works%0A%0AOff-the-shelf%20tools%20do%20not%20always%20match%20the%20way%20a%20business%20operates.%20HAR%20Technologies%20helps%20plan%20and%20build%20custom%20software%20concepts%20such%20as%20web%20applications%2C%20dashboards%20and%20management%20systems.%20We%20begin%20with%20your%20workflow%2C%20user%20roles%20and%20essential%20features%2C%20then%20define%20the%20scope%2C%20security%20needs%20and%20delivery%20stages%20before%20development.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23custom-software" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss a software project ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="video-production">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1781127445209-f02336fa36a0?auto=format&fit=crop&w=1400&q=85" alt="Professional video cameras on a studio set" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/professional-video-cameras-and-crew-working-on-a-studio-set-w9cXyqluI8g" target="_blank" rel="noopener">Photo: Cemrecan Yurtman / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">04</span></div>
   <h2>Make your message easier to see and understand</h2>
   <p class="post-excerpt">Video concepts, scripts, storyboards and editing support for digital channels.</p>
-  <div class="post-caption" id="caption-video-production">A good video gives people a quick way to understand your product, service or idea. HAR Technologies supports video production and editing projects with content planning, scripts, storyboards, short-form concepts and editing direction. We shape the work around your audience, available footage and the platform where the video will appear.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-video-production">A good video gives people a quick way to understand your product, service or idea. HAR Technologies supports video production and editing projects with content planning, scripts, storyboards, short-form concepts and editing direction. We shape the work around your audience, available footage and the platform where the video will appear.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="video-production">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Make%20your%20message%20easier%20to%20see%20and%20understand%0A%0AA%20good%20video%20gives%20people%20a%20quick%20way%20to%20understand%20your%20product%2C%20service%20or%20idea.%20HAR%20Technologies%20supports%20video%20production%20and%20editing%20projects%20with%20content%20planning%2C%20scripts%2C%20storyboards%2C%20short-form%20concepts%20and%20editing%20direction.%20We%20shape%20the%20work%20around%20your%20audience%2C%20available%20footage%20and%20the%20platform%20where%20the%20video%20will%20appear.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23video-production" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss a video project ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="graphic-design">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1605098293544-25f4c32344c8?auto=format&fit=crop&w=1400&q=85" alt="Creative branding and graphic design materials" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/text-jukKJSr9FcA" target="_blank" rel="noopener">Photo: Apollo Photography / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">05</span></div>
   <h2>A consistent visual identity builds recognition</h2>
   <p class="post-excerpt">Brand direction, logo concepts, social graphics and marketing materials.</p>
-  <div class="post-caption" id="caption-graphic-design">Your visuals are often the first impression people get of your business. HAR Technologies helps develop a coherent visual direction through logo concepts, brand assets, social media graphics and marketing materials. We begin with your audience, message and intended use so the final design feels consistent across platforms.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-graphic-design">Your visuals are often the first impression people get of your business. HAR Technologies helps develop a coherent visual direction through logo concepts, brand assets, social media graphics and marketing materials. We begin with your audience, message and intended use so the final design feels consistent across platforms.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="graphic-design">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=A%20consistent%20visual%20identity%20builds%20recognition%0A%0AYour%20visuals%20are%20often%20the%20first%20impression%20people%20get%20of%20your%20business.%20HAR%20Technologies%20helps%20develop%20a%20coherent%20visual%20direction%20through%20logo%20concepts%2C%20brand%20assets%2C%20social%20media%20graphics%20and%20marketing%20materials.%20We%20begin%20with%20your%20audience%2C%20message%20and%20intended%20use%20so%20the%20final%20design%20feels%20consistent%20across%20platforms.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23graphic-design" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss a design project ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="digital-marketing">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1784729553968-07da5d7b7c99?auto=format&fit=crop&w=1400&q=85" alt="Laptop displaying digital marketing analytics and charts" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-laptop-screen-displays-data-analytics-charts-and-statistics-fDisDvdiqrQ" target="_blank" rel="noopener">Photo: Swello / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">06</span></div>
   <h2>Communicate clearly across your digital channels</h2>
   <p class="post-excerpt">Content planning, SEO-friendly copy, campaign concepts and social support.</p>
-  <div class="post-caption" id="caption-digital-marketing">Digital marketing works best when the message, audience and next step are clear. HAR Technologies can help organise content calendars, write SEO-friendly website and post copy, shape campaign concepts and support social media planning. We focus on practical foundations and clear communication; advertising results and reach are never guaranteed.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-digital-marketing">Digital marketing works best when the message, audience and next step are clear. HAR Technologies can help organise content calendars, write SEO-friendly website and post copy, shape campaign concepts and support social media planning. We focus on practical foundations and clear communication; advertising results and reach are never guaranteed.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="digital-marketing">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Communicate%20clearly%20across%20your%20digital%20channels%0A%0ADigital%20marketing%20works%20best%20when%20the%20message%2C%20audience%20and%20next%20step%20are%20clear.%20HAR%20Technologies%20can%20help%20organise%20content%20calendars%2C%20write%20SEO-friendly%20website%20and%20post%20copy%2C%20shape%20campaign%20concepts%20and%20support%20social%20media%20planning.%20We%20focus%20on%20practical%20foundations%20and%20clear%20communication%3B%20advertising%20results%20and%20reach%20are%20never%20guaranteed.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23digital-marketing" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss digital marketing ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="business-automation">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1752614671052-92e18f534db1?auto=format&fit=crop&w=1400&q=85" alt="Industrial robotic arm working in an automated production setting" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-robot-arm-works-in-a-factory-setting-nM71nHjH4Vk" target="_blank" rel="noopener">Photo: Oso-rio / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">07</span></div>
   <h2>Spend less time repeating routine tasks</h2>
   <p class="post-excerpt">Workflow planning, forms, notifications and practical business automation.</p>
-  <div class="post-caption" id="caption-business-automation">Small repeated tasks can add friction to a busy day. HAR Technologies helps identify suitable automation opportunities, including enquiry forms, lead routing, reminders, notifications and connected workflows. We review the current process first, then outline what can realistically be automated and which third-party tools or permissions may be required.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-business-automation">Small repeated tasks can add friction to a busy day. HAR Technologies helps identify suitable automation opportunities, including enquiry forms, lead routing, reminders, notifications and connected workflows. We review the current process first, then outline what can realistically be automated and which third-party tools or permissions may be required.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="business-automation">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Spend%20less%20time%20repeating%20routine%20tasks%0A%0ASmall%20repeated%20tasks%20can%20add%20friction%20to%20a%20busy%20day.%20HAR%20Technologies%20helps%20identify%20suitable%20automation%20opportunities%2C%20including%20enquiry%20forms%2C%20lead%20routing%2C%20reminders%2C%20notifications%20and%20connected%20workflows.%20We%20review%20the%20current%20process%20first%2C%20then%20outline%20what%20can%20realistically%20be%20automated%20and%20which%20third-party%20tools%20or%20permissions%20may%20be%20required.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23business-automation" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss business automation ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="website-development">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1659479749989-8f6b3387dff9?auto=format&fit=crop&w=1400&q=85" alt="Website interface displayed on a digital device" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/graphical-user-interface-website-rNch8104dkE" target="_blank" rel="noopener">Photo: 2H Media / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">08</span></div>
   <h2>Give your business a clear home online</h2>
   <p class="post-excerpt">Responsive websites, landing pages and customer-friendly digital experiences.</p>
-  <div class="post-caption" id="caption-website-development">A business website should explain what you offer, who you help and how people can contact you. HAR Technologies plans and develops responsive websites and landing pages with clear structure, mobile-friendly layouts and enquiry paths. We agree on pages, content, features and hosting requirements before the work begins.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-website-development">A business website should explain what you offer, who you help and how people can contact you. HAR Technologies plans and develops responsive websites and landing pages with clear structure, mobile-friendly layouts and enquiry paths. We agree on pages, content, features and hosting requirements before the work begins.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="website-development">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Give%20your%20business%20a%20clear%20home%20online%0A%0AA%20business%20website%20should%20explain%20what%20you%20offer%2C%20who%20you%20help%20and%20how%20people%20can%20contact%20you.%20HAR%20Technologies%20plans%20and%20develops%20responsive%20websites%20and%20landing%20pages%20with%20clear%20structure%2C%20mobile-friendly%20layouts%20and%20enquiry%20paths.%20We%20agree%20on%20pages%2C%20content%2C%20features%20and%20hosting%20requirements%20before%20the%20work%20begins.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23website-development" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss website development ↗</a>
   </div>
+</div>
 </article>
 <article class="post-card" id="ai-solutions">
   <figure class="post-cover"><img src="https://images.unsplash.com/photo-1684369176170-463e84248b70?auto=format&fit=crop&w=1400&q=85" alt="Friendly white robot representing artificial intelligence" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-white-robot-sitting-on-top-of-a-table-9Ge8ngH6JeQ" target="_blank" rel="noopener">Photo: Mohamed Nohassi / Unsplash</a></figure>
+  <div class="post-body">
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">09</span></div>
   <h2>Explore practical AI for everyday business needs</h2>
   <p class="post-excerpt">Chatbot prototypes, assistant experiences and AI integration planning.</p>
-  <div class="post-caption" id="caption-ai-solutions">AI is most useful when it supports a real task. HAR Technologies explores practical AI solutions such as FAQ chatbots, assistant prototypes, knowledge helpers and AI integration planning. We start with the user need, available information and privacy requirements, then identify a suitable prototype or implementation scope.</div>
+  <details class="post-caption-details"><summary>Read full caption</summary><div class="post-caption" id="caption-ai-solutions">AI is most useful when it supports a real task. HAR Technologies explores practical AI solutions such as FAQ chatbots, assistant prototypes, knowledge helpers and AI integration planning. We start with the user need, available information and privacy requirements, then identify a suitable prototype or implementation scope.</div></details>
   <div class="post-actions">
     <button class="post-copy" type="button" data-copy="ai-solutions">Copy caption</button>
     <a class="post-share" href="https://wa.me/?text=Explore%20practical%20AI%20for%20everyday%20business%20needs%0A%0AAI%20is%20most%20useful%20when%20it%20supports%20a%20real%20task.%20HAR%20Technologies%20explores%20practical%20AI%20solutions%20such%20as%20FAQ%20chatbots%2C%20assistant%20prototypes%2C%20knowledge%20helpers%20and%20AI%20integration%20planning.%20We%20start%20with%20the%20user%20need%2C%20available%20information%20and%20privacy%20requirements%2C%20then%20identify%20a%20suitable%20prototype%20or%20implementation%20scope.%0A%0AHAR%20Technologies%20%E2%80%94%20Ideas%20%E2%80%A2%20Innovation%20%E2%80%A2%20Impact%0Ahttps%3A%2F%2Fhartechnologies.github.io%2Fupdates%2F%23ai-solutions" target="_blank" rel="noopener">Share on WhatsApp ↗</a>
     <a class="post-enquire" href="../contact/">Discuss an AI project ↗</a>
   </div>
+</div>
 </article></div>
 <div class="notice" style="margin-top:26px">Need a solution that combines several service areas? Tell us what you are trying to achieve and we will help define a realistic scope.</div>
 <div class="actions"><a class="btn" href="../contact/">Discuss your project ↗</a><a class="btn secondary" href="https://wa.me/923088207120" target="_blank" rel="noopener">Contact on WhatsApp</a></div>

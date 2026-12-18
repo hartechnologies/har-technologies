@@ -5,6 +5,16 @@
 <link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/har-public.css"><meta name="color-scheme" content="light">
 <style>
 .catalogue-photo{position:relative;height:170px;margin:-22px -22px 18px;overflow:hidden;border-radius:18px 18px 0 0;background:#f2f3f4}.catalogue-photo img{display:block;width:100%;height:100%;object-fit:cover}.catalogue-photo-credit{position:absolute;right:8px;bottom:8px;padding:5px 8px;border-radius:7px;background:rgba(16,18,22,.76);color:#fff!important;font-size:.66rem;line-height:1.2}.catalogue-photo-credit:hover{background:rgba(16,18,22,.94)}
+
+.service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.service-grid .card{min-height:0;display:flex;flex-direction:column;padding:22px}
+.catalogue-photo{height:198px;margin:-22px -22px 20px;border-radius:18px 18px 0 0;background:#edf0f2}
+.catalogue-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.service-grid .card h3{font-size:1.2rem;line-height:1.3;margin:13px 0 8px;letter-spacing:-.015em;color:#191b22}
+.service-grid .card p{font-size:.96rem;line-height:1.72;color:#596270;flex:1}
+.service-grid .service-link{margin-top:17px;padding-top:2px;font-size:.9rem}
+@media(max-width:980px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.service-grid{grid-template-columns:1fr}.catalogue-photo{height:210px}}
 </style>
 </head><body class="public-site">
 <div class="top"><div class="wrap"><nav>
@@ -17,7 +27,7 @@
 
 <main>
 <section><div class="wrap"><div class="eyebrow">Our services</div><h1>Solutions for your <span>next step.</span></h1><p class="lead">Select a service area or contact us with a project that combines several disciplines. Final scope, availability and pricing are confirmed after review.</p>
-<div class="grid" style="margin-top:34px">
+<div class="grid service-grid" style="margin-top:34px">
 <div class="card"><div class="catalogue-photo"><img src="https://images.unsplash.com/photo-1684369176170-463e84248b70?auto=format&fit=crop&w=1400&q=85" alt="Friendly white robot representing artificial intelligence" loading="lazy" decoding="async"><a href="https://unsplash.com/photos/a-white-robot-sitting-on-top-of-a-table-9Ge8ngH6JeQ" class="catalogue-photo-credit" target="_blank" rel="noopener">Photo: Mohamed Nohassi / Unsplash</a></div><div class="icon">✧</div><h3>AI Solutions</h3><p>AI chatbot prototypes, assistant experiences, AI integration planning and practical AI-enabled tools.</p><a class="service-link" href="ai-solutions/">View service details →</a></div>
 <div class="card"><div class="catalogue-photo"><img src="https://images.unsplash.com/photo-1659479749989-8f6b3387dff9?auto=format&fit=crop&w=1400&q=85" alt="Website interface displayed on a digital device" loading="lazy" decoding="async"><a href="https://unsplash.com/photos/graphical-user-interface-website-rNch8104dkE" class="catalogue-photo-credit" target="_blank" rel="noopener">Photo: 2H Media / Unsplash</a></div><div class="icon">⌘</div><h3>Web Development</h3><p>Business websites, landing pages, responsive layouts, website updates and e-commerce foundations.</p><a class="service-link" href="website-development/">View service details →</a></div>
 <div class="card"><div class="catalogue-photo"><img src="https://images.unsplash.com/photo-1752614671052-92e18f534db1?auto=format&fit=crop&w=1400&q=85" alt="Industrial robotic arm working in an automated production setting" loading="lazy" decoding="async"><a href="https://unsplash.com/photos/a-robot-arm-works-in-a-factory-setting-nM71nHjH4Vk" class="catalogue-photo-credit" target="_blank" rel="noopener">Photo: Oso-rio / Unsplash</a></div><div class="icon">⟳</div><h3>Business Automation</h3><p>Workflow design, lead capture, forms, notifications and repetitive-process automation.</p><a class="service-link" href="business-automation/">View service details →</a></div>

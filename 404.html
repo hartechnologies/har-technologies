@@ -1,1 +1,29 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | HAR Technologies</title><link rel="icon" type="image/svg+xml" href="assets/har-logo.svg"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/har-public.css"></head><body class="public-site"><main><section><div class="wrap" style="max-width:760px;text-align:center"><div class="eyebrow">HAR Technologies</div><h1>That page moved.</h1><p class="lead">The link may be outdated. Use the updated HAR website routes below.</p><div class="actions" style="justify-content:center"><a class="btn" href="./">Home</a><a class="btn secondary" href="services/">Services</a><a class="btn secondary" href="contact/">Contact</a></div></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
+<title>Page not found | HAR Technologies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#191b22;font:16px/1.65 Inter,system-ui,Arial,sans-serif}
+main{width:min(720px,90%);text-align:center;padding:60px 0}.mark{font-weight:900;letter-spacing:.22em;color:#17191c}.eyebrow{color:#946d28;font-size:.75rem;letter-spacing:.16em;font-weight:850;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,8vw,5rem);line-height:1;margin:20px 0;letter-spacing:-.06em}.lead{color:#69707d;max-width:560px;margin:0 auto}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}a{display:inline-flex;padding:12px 19px;border-radius:999px;background:#191b22;color:#fff;text-decoration:none;font-weight:750}a.secondary{background:white;color:#191b22;border:1px solid #dfe2e6}
+</style>
+</head>
+<body><main>
+<div class="mark">H.A.R.</div><div class="eyebrow">HAR Technologies</div>
+<h1>That page moved.</h1><p class="lead">The link may be outdated or the address may contain a typo. Choose one of the current HAR website sections below.</p>
+<nav><a id="homeLink" href="/">Home</a><a id="servicesLink" class="secondary" href="/services/">Services</a><a id="contactLink" class="secondary" href="/contact/">Contact</a></nav>
+</main>
+<script>
+(function(){
+ const parts=location.pathname.split("/").filter(Boolean);
+ const isGithubPages=location.hostname.endsWith("github.io");
+ const base=isGithubPages && parts.length?"/"+parts[0]+"/":"/";
+ document.getElementById("homeLink").href=base;
+ document.getElementById("servicesLink").href=base+"services/";
+ document.getElementById("contactLink").href=base+"contact/";
+})();
+</script>
+</body></html>

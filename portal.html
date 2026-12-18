@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Secure customer project portal for TQ Technologies.">
+  <meta name="description" content="Secure customer project portal for HAR Technologies.">
   <meta name="theme-color" content="#101114">
-  <title>Client Portal | TQ Technologies</title>
+  <title>Client Portal | HAR Technologies</title>
   <link rel="stylesheet" href="assets/style.css">
   <style>
     :root{--portal-bg:#101114;--portal-card:#191b20;--portal-line:#30333b;--portal-gold:#e4bd65;--portal-muted:#aeb4c0}
@@ -58,7 +58,7 @@
 </head>
 <body>
 <div class="top"><div class="wrap"><nav>
-  <a class="brand" href="index.html"><span>TQ</span> TECHNOLOGIES</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/har-logo.svg" alt="H.A.R."><span class="brand-name">TECHNOLOGIES</span></a>
   <div class="links">
     <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a>
     <a href="portfolio.html">Portfolio</a><a href="contact.html">Contact</a>
@@ -69,7 +69,7 @@
 
 <main>
   <header class="portal-hero"><div class="portal-wrap">
-    <div class="eyebrow">TQ Technologies / Client area</div>
+    <div class="eyebrow">HAR Technologies / Client area</div>
     <h1>Your projects. <span>In one place.</span></h1>
     <p class="portal-lead">Sign in to review project progress, communicate with our team and manage your workspace.</p>
   </div></header>
@@ -81,7 +81,7 @@
       <section class="portal-card">
         <div class="eyebrow">Customer access</div>
         <h2>Welcome back.</h2>
-        <p class="portal-muted">Sign in to access your private TQ Technologies workspace.</p>
+        <p class="portal-muted">Sign in to access your private HAR Technologies workspace.</p>
         <form id="loginForm" class="portal-form">
           <label for="loginEmail">Email address</label>
           <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com">
@@ -89,7 +89,7 @@
           <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
           <button class="portal-btn" type="submit">Sign in</button>
         </form>
-        <p class="portal-note">Forgot your password? Contact TQ Technologies support for assistance.</p>
+        <p class="portal-note">Forgot your password? Contact HAR Technologies support for assistance.</p>
       </section>
 
       <section class="portal-card">
@@ -129,7 +129,7 @@
           </div>
 
           <section id="view-overview" class="portal-tab">
-            <p class="portal-muted">A live overview of your TQ Technologies workspace.</p>
+            <p class="portal-muted">A live overview of your HAR Technologies workspace.</p>
             <div class="portal-stats">
               <div class="portal-stat"><span class="portal-note">Total projects</span><strong id="statTotal">0</strong></div>
               <div class="portal-stat"><span class="portal-note">In progress</span><strong id="statActive">0</strong></div>
@@ -147,7 +147,7 @@
             <div class="eyebrow">Communication</div><h2>Project messages</h2>
             <form id="messageForm" class="portal-form">
               <label for="messageProject">Project</label><select id="messageProject" required></select>
-              <label for="messageText">Message</label><textarea id="messageText" rows="4" maxlength="3000" required placeholder="Write a message to the TQ Technologies team..."></textarea>
+              <label for="messageText">Message</label><textarea id="messageText" rows="4" maxlength="3000" required placeholder="Write a message to the HAR Technologies team..."></textarea>
               <button class="portal-btn" type="submit">Send message</button>
             </form>
             <div id="messagesList" class="portal-list portal-section"></div>
@@ -192,7 +192,7 @@
   </section>
 </main>
 
-<footer class="portal-footer"><div class="portal-wrap">© <span class="year"></span> TQ Technologies. All rights reserved. <span style="float:right">Digital Solutions for a Smarter World</span></div></footer>
+<footer class="portal-footer"><div class="portal-wrap">© <span class="year"></span> HAR Technologies. All rights reserved. <span style="float:right">Digital Solutions for a Smarter World</span></div></footer>
 
 <script src="assets/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

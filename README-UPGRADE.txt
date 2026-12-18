@@ -1,4 +1,4 @@
-TQ TECHNOLOGIES PORTAL UPGRADE
+HAR TECHNOLOGIES PORTAL UPGRADE
 
 Files:
 - portal.html              Replace the existing root portal.html

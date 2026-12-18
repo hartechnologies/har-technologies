@@ -10,6 +10,6 @@ if(form){form.addEventListener("submit",e=>{
  const service=document.getElementById("service").value;
  const details=document.getElementById("details").value.trim();
  const timeline=document.getElementById("timeline").value.trim()||"Not specified";
- const msg=`Hello TQ Technologies,%0A%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0AService: ${encodeURIComponent(service)}%0AProject: ${encodeURIComponent(details)}%0ATimeline: ${encodeURIComponent(timeline)}`;
+ const msg=`Hello HAR Technologies,%0A%0AName: ${encodeURIComponent(name)}%0ABusiness: ${encodeURIComponent(business)}%0AService: ${encodeURIComponent(service)}%0AProject: ${encodeURIComponent(details)}%0ATimeline: ${encodeURIComponent(timeline)}`;
  window.open(`https://wa.me/923088207120?text=${msg}`,"_blank","noopener");
 });}

@@ -1,4 +1,4 @@
-// TQ Technologies Admin. Browser publishable key only; RLS is mandatory.
+// HAR Technologies Admin. Browser publishable key only; RLS is mandatory.
 const SUPABASE_URL="https://rqxnnnbusotuqnmcuspj.supabase.co";
 const SUPABASE_KEY="sb_publishable_Am6POj9y6j1igc0bjt1EXg_ePoX2Vbs";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);

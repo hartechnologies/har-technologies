@@ -1,4 +1,4 @@
-// TQ Technologies customer portal — Supabase browser client.
+// HAR Technologies customer portal — Supabase browser client.
 // The publishable key is intended for browser use. Database access is protected by RLS.
 (() => {
   "use strict";
@@ -141,7 +141,7 @@
       return `<article class="portal-message">
         <strong>${escapeHTML(project?.title || "Project message")}</strong>
         <p>${escapeHTML(message.message)}</p>
-        <small>${escapeHTML(niceDate(message.created_at))}${message.sender_id === currentUser.id ? " · You" : " · TQ Technologies / customer"}</small>
+        <small>${escapeHTML(niceDate(message.created_at))}${message.sender_id === currentUser.id ? " · You" : " · HAR Technologies / customer"}</small>
       </article>`;
     }).join("");
   }
@@ -198,7 +198,7 @@
     if (!currentProfile) throw new Error("Your customer profile could not be found. Contact support.");
     $("welcomeTitle").textContent = `Welcome, ${currentProfile.full_name || currentUser.email}.`;
     $("roleBadge").textContent = currentProfile.role === "admin" ? "Administrator" : "Customer";
-    $("workspaceLabel").textContent = currentProfile.role === "admin" ? "TQ Technologies administration" : "Customer dashboard";
+    $("workspaceLabel").textContent = currentProfile.role === "admin" ? "HAR Technologies administration" : "Customer dashboard";
     $("adminNav").classList.toggle("portal-hidden", currentProfile.role !== "admin");
     $("profileName").value = currentProfile.full_name || "";
     $("profilePhone").value = currentProfile.phone || "";
@@ -214,7 +214,7 @@
       : '<div class="portal-empty">No projects are assigned to this account yet.</div>';
     $("projectsList").innerHTML = projects.length
       ? projects.map((p) => projectCard(p)).join("")
-      : '<div class="portal-empty">No projects are assigned to this account yet. Contact TQ Technologies if you expected to see a project here.</div>';
+      : '<div class="portal-empty">No projects are assigned to this account yet. Contact HAR Technologies if you expected to see a project here.</div>';
 
     $("messageProject").innerHTML = projects.length
       ? projects.map((p) => `<option value="${p.id}">${escapeHTML(p.title)}</option>`).join("")
@@ -371,7 +371,7 @@
         const { error: notificationError } = await client.from("notifications").insert({
           user_id: clientId,
           title: "A project has been added to your workspace",
-          body: `TQ Technologies created the project "${title}".`
+          body: `HAR Technologies created the project "${title}".`
         });
         if (notificationError) console.warn("Project created, but notification could not be created:", notificationError.message);
       }

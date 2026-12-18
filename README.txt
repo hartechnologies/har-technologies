@@ -1,4 +1,4 @@
-TQ TECHNOLOGIES ADMIN DASHBOARD
+HAR TECHNOLOGIES ADMIN DASHBOARD
 Upload admin.html to the repository root.
 Upload assets/admin.js into your existing assets/ folder.
 Keep your existing assets/style.css and portal.html.

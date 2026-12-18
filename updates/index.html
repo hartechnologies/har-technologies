@@ -13,6 +13,11 @@
 .updates-intro{max-width:760px}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .post-card{scroll-margin-top:105px;padding:24px;border:1px solid #e7e8eb;border-radius:18px;background:#fff;box-shadow:0 12px 32px rgba(25,27,34,.045)}
+.post-cover{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;margin:-24px -24px 20px;border-radius:18px 18px 0 0;background:#f3f4f5}
+.post-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.post-cover-brand img{object-fit:contain;padding:25px;background:#fff}
+.photo-credit{position:absolute;right:9px;bottom:9px;padding:5px 8px;border-radius:7px;background:rgba(16,18,22,.76);color:#fff!important;font-size:.68rem;line-height:1.2;text-decoration:none}
+.photo-credit:hover{background:rgba(16,18,22,.92)}
 .post-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .post-type{display:inline-flex;padding:6px 10px;border-radius:999px;background:#fbf5e9;color:#876328;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .post-number{color:#b8a27a;font-weight:800;font-size:.82rem}
@@ -25,7 +30,7 @@
 .post-actions .post-enquire{border-color:#e7d8b9;color:#745421;background:#fffaf1}
 .post-actions button:hover,.post-actions a:hover{transform:translateY(-1px)}
 .copy-feedback{min-height:1.3em;margin-top:8px;color:#387454;font-size:.78rem}
-@media(max-width:720px){.post-grid{grid-template-columns:1fr}.post-card{padding:19px}.updates-hero{padding:55px 0 35px}}
+@media(max-width:720px){.post-grid{grid-template-columns:1fr}.post-card{padding:19px}.post-cover{margin:-19px -19px 17px}.updates-hero{padding:55px 0 35px}}
 </style>
 </head>
 <body class="public-site">
@@ -49,6 +54,7 @@
 <div class="section-head"><div class="eyebrow">Post library</div><h2>HAR updates and service spotlights.</h2><p class="sub">A collection of introductory and service-focused posts for customers and social channels. Demonstration copy is not a claim of completed client work or guaranteed outcomes.</p></div>
 <div class="post-grid">
 <article class="post-card" id="har-introduction">
+  <figure class="post-cover post-cover-brand"><img src="../assets/har-logo.svg" alt="H.A.R. Technologies monogram" loading="lazy" decoding="async"></figure>
   <div class="post-topline"><span class="post-type">Brand announcement</span><span class="post-number">01</span></div>
   <h2>A new chapter: introducing HAR Technologies</h2>
   <p class="post-excerpt">A refreshed identity built around useful technology, creative thinking and practical digital work.</p>
@@ -60,6 +66,7 @@
   </div>
 </article>
 <article class="post-card" id="it-technical-solutions">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1762163516269-3c143e04175c?auto=format&fit=crop&w=1400&q=85" alt="Server rack with green status lights" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/server-rack-with-blinking-green-lights-VHmBX7FnXw0" target="_blank" rel="noopener">Photo: Domaintechnik / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">02</span></div>
   <h2>Technology support that keeps work moving</h2>
   <p class="post-excerpt">Technical guidance, troubleshooting, website maintenance and deployment support.</p>
@@ -71,6 +78,7 @@
   </div>
 </article>
 <article class="post-card" id="custom-software">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?auto=format&fit=crop&w=1400&q=85" alt="Laptop displaying source code in a developer workspace" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/laptop-computer-showing-codes-zE007SNgcdE" target="_blank" rel="noopener">Photo: AltumCode / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">03</span></div>
   <h2>Software shaped around the way your business works</h2>
   <p class="post-excerpt">Custom web applications, dashboards and management tools planned around real workflows.</p>
@@ -82,6 +90,7 @@
   </div>
 </article>
 <article class="post-card" id="video-production">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1781127445209-f02336fa36a0?auto=format&fit=crop&w=1400&q=85" alt="Professional video cameras on a studio set" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/professional-video-cameras-and-crew-working-on-a-studio-set-w9cXyqluI8g" target="_blank" rel="noopener">Photo: Cemrecan Yurtman / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">04</span></div>
   <h2>Make your message easier to see and understand</h2>
   <p class="post-excerpt">Video concepts, scripts, storyboards and editing support for digital channels.</p>
@@ -93,6 +102,7 @@
   </div>
 </article>
 <article class="post-card" id="graphic-design">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1605098293544-25f4c32344c8?auto=format&fit=crop&w=1400&q=85" alt="Creative branding and graphic design materials" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/text-jukKJSr9FcA" target="_blank" rel="noopener">Photo: Apollo Photography / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">05</span></div>
   <h2>A consistent visual identity builds recognition</h2>
   <p class="post-excerpt">Brand direction, logo concepts, social graphics and marketing materials.</p>
@@ -104,6 +114,7 @@
   </div>
 </article>
 <article class="post-card" id="digital-marketing">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1784729553968-07da5d7b7c99?auto=format&fit=crop&w=1400&q=85" alt="Laptop displaying digital marketing analytics and charts" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-laptop-screen-displays-data-analytics-charts-and-statistics-fDisDvdiqrQ" target="_blank" rel="noopener">Photo: Swello / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">06</span></div>
   <h2>Communicate clearly across your digital channels</h2>
   <p class="post-excerpt">Content planning, SEO-friendly copy, campaign concepts and social support.</p>
@@ -115,6 +126,7 @@
   </div>
 </article>
 <article class="post-card" id="business-automation">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1752614671052-92e18f534db1?auto=format&fit=crop&w=1400&q=85" alt="Industrial robotic arm working in an automated production setting" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-robot-arm-works-in-a-factory-setting-nM71nHjH4Vk" target="_blank" rel="noopener">Photo: Oso-rio / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">07</span></div>
   <h2>Spend less time repeating routine tasks</h2>
   <p class="post-excerpt">Workflow planning, forms, notifications and practical business automation.</p>
@@ -126,6 +138,7 @@
   </div>
 </article>
 <article class="post-card" id="website-development">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1659479749989-8f6b3387dff9?auto=format&fit=crop&w=1400&q=85" alt="Website interface displayed on a digital device" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/graphical-user-interface-website-rNch8104dkE" target="_blank" rel="noopener">Photo: 2H Media / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">08</span></div>
   <h2>Give your business a clear home online</h2>
   <p class="post-excerpt">Responsive websites, landing pages and customer-friendly digital experiences.</p>
@@ -137,6 +150,7 @@
   </div>
 </article>
 <article class="post-card" id="ai-solutions">
+  <figure class="post-cover"><img src="https://images.unsplash.com/photo-1684369176170-463e84248b70?auto=format&fit=crop&w=1400&q=85" alt="Friendly white robot representing artificial intelligence" loading="lazy" decoding="async"><a class="photo-credit" href="https://unsplash.com/photos/a-white-robot-sitting-on-top-of-a-table-9Ge8ngH6JeQ" target="_blank" rel="noopener">Photo: Mohamed Nohassi / Unsplash</a></figure>
   <div class="post-topline"><span class="post-type">Service spotlight</span><span class="post-number">09</span></div>
   <h2>Explore practical AI for everyday business needs</h2>
   <p class="post-excerpt">Chatbot prototypes, assistant experiences and AI integration planning.</p>

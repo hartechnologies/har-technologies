@@ -1,7 +1,10 @@
-
 document.querySelectorAll(".year").forEach(el=>el.textContent=new Date().getFullYear());
-const current=(location.pathname.split("/").pop()||"index.html").replace(".html","");
-document.querySelectorAll("[data-page]").forEach(a=>{if(a.dataset.page===current)a.classList.add("active")});
+const routeNames=new Set(["services","about","portfolio","contact","client-portal","admin"]);
+const routeParts=location.pathname.split("/").filter(Boolean);
+if(routeParts.length && !routeNames.has(routeParts[0])) routeParts.shift();
+const current=routeParts[0]||"index";
+const activePage=current==="client-portal"?"portal":current;
+document.querySelectorAll("[data-page]").forEach(a=>{if(a.dataset.page===activePage)a.classList.add("active")});
 const form=document.getElementById("quoteForm");
 if(form){form.addEventListener("submit",e=>{
  e.preventDefault();

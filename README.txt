@@ -1,17 +1,31 @@
-HAR TECHNOLOGIES ADMIN DASHBOARD
-Upload admin.html to the repository root.
-Upload assets/admin.js into your existing assets/ folder.
-Keep your existing assets/style.css and portal.html.
+HAR TECHNOLOGIES — WEBSITE PROJECT
 
-Then commit to main and open:
-https://tqtechnologies7-boop.github.io/tq-technologies/admin.html
+Canonical public routes:
+- Home: /
+- Services: /services/
+- About: /about/
+- Portfolio: /portfolio/
+- Contact: /contact/
+- Customer portal: /client-portal/
+- Admin dashboard: /admin/
 
-Expected existing Supabase tables/columns:
-profiles(id, full_name, email, phone, role) with role values admin/client
-projects(id, client_id, title, description, status, created_at)
-project_messages(id, project_id, sender_id, message, created_at)
-Project status values: pending, in_progress, review, completed.
+Service routes:
+- /services/ai-solutions/
+- /services/business-automation/
+- /services/digital-marketing/
+- /services/graphic-design/
+- /services/it-solutions/
+- /services/software-development/
+- /services/video-production/
+- /services/website-development/
 
-The admin page requires a signed-in Supabase user whose profiles.role is exactly 'admin'.
-The website uses the publishable key only. Never put a service_role key in frontend code.
-Keep Row Level Security enabled and ensure admin-only policies protect management operations.
+Publishing:
+- GitHub Pages deploys from the main branch and repository root.
+- Merge approved changes into main to publish.
+- Legacy .html routes redirect to the canonical routes.
+- See HAR-PUBLISHING.md for the site map and platform notes.
+
+Backend:
+- Existing Supabase project and data are retained.
+- Browser code uses the Supabase publishable key and database RLS.
+- Never add a service-role key to client-side files.

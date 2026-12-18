@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure customer project portal for HAR Technologies.">
+  <meta name="theme-color" content="#101114">
+  <title>Client Portal | HAR Technologies</title>
+<link rel="icon" type="image/svg+xml" href="../assets/har-logo.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root{--portal-bg:#101114;--portal-card:#191b20;--portal-line:#30333b;--portal-gold:#e4bd65;--portal-muted:#aeb4c0}
+    body{background:var(--portal-bg);color:#f5f5f6}
+    .portal-wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    .portal-hero{padding:64px 0 30px}
+    .portal-hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;max-width:850px;margin:12px 0}
+    .portal-hero h1 span{color:var(--portal-gold)}
+    .portal-lead,.portal-muted{color:var(--portal-muted);line-height:1.7}
+    .portal-card{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:18px;padding:26px}
+    .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .portal-form{display:grid;gap:10px;margin-top:18px}
+    .portal-form label{font-size:.9rem;color:#d8dbe2}
+    .portal-form input,.portal-form textarea,.portal-form select{width:100%;box-sizing:border-box;background:#101216;border:1px solid #3a3e48;color:#fff;border-radius:10px;padding:13px;font:inherit}
+    .portal-form input:focus,.portal-form textarea:focus,.portal-form select:focus{outline:2px solid #b38b3f;border-color:transparent}
+    .portal-btn{border:0;border-radius:999px;background:linear-gradient(110deg,#f0d184,#bd8d35);color:#17130b;font-weight:750;padding:12px 19px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .portal-btn.secondary{background:#252830;color:#f3f3f4;border:1px solid #414550}
+    .portal-btn:disabled{opacity:.55;cursor:not-allowed}
+    .portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .portal-notice{padding:13px 15px;border:1px solid #66552e;background:#302817;color:#f0d99f;border-radius:12px;line-height:1.5;margin-top:15px}
+    .portal-error{padding:12px 14px;border:1px solid #7c3b43;background:#351d22;color:#ffc4c9;border-radius:10px;margin-top:12px}
+    .portal-success{padding:12px 14px;border:1px solid #32664b;background:#182c22;color:#b8f0cb;border-radius:10px;margin-top:12px}
+    .portal-hidden{display:none!important}
+    .portal-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+    .portal-side{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:16px;padding:12px;position:sticky;top:18px}
+    .portal-side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#d5d8df;padding:12px;border-radius:9px;cursor:pointer;font:inherit}
+    .portal-side button.active,.portal-side button:hover{background:#2a2b2d;color:var(--portal-gold)}
+    .portal-content{min-width:0}
+    .portal-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .portal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+    .portal-stat{background:#121419;border:1px solid var(--portal-line);border-radius:13px;padding:16px}
+    .portal-stat strong{display:block;font-size:1.8rem;margin-top:7px}
+    .portal-project,.portal-message,.portal-notification{background:#121419;border:1px solid var(--portal-line);border-radius:13px;padding:16px;margin-top:12px}
+    .portal-project-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .portal-status{font-size:.78rem;padding:5px 9px;border-radius:999px;background:#292b30;color:#e9cf91}
+    .portal-list{display:grid;gap:10px}
+    .portal-table-wrap{overflow-x:auto}
+    .portal-table{width:100%;border-collapse:collapse;min-width:580px}
+    .portal-table th,.portal-table td{text-align:left;padding:12px;border-bottom:1px solid var(--portal-line);font-size:.9rem}
+    .portal-table th{color:#c9ad70}
+    .portal-note{font-size:.84rem;color:var(--portal-muted);line-height:1.55}
+    .portal-empty{padding:22px;text-align:center;border:1px dashed #454954;border-radius:12px;color:var(--portal-muted);margin-top:14px}
+    .portal-message small{display:block;color:var(--portal-muted);margin-top:7px}
+    .portal-message p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .portal-section{margin-top:22px}
+    .portal-divider{height:1px;background:var(--portal-line);margin:22px 0}
+    .portal-footer{padding:30px 0;color:var(--portal-muted);font-size:.85rem}
+    @media(max-width:760px){.portal-grid,.portal-shell{grid-template-columns:1fr}.portal-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.portal-stats{grid-template-columns:1fr}.portal-card{padding:19px}}
+  </style>
+<meta name="color-scheme" content="light">
+</head>
+<body>
+<div class="top"><div class="wrap"><nav>
+  <a class="brand" href="../"><img class="brand-logo" src="../assets/har-logo.svg" alt="H.A.R."><span class="brand-name">TECHNOLOGIES</span></a>
+  <div class="links">
+    <a href="../">Home</a><a href="../services/">Services</a><a href="../about/">About</a>
+    <a href="../portfolio/">Portfolio</a><a href="../contact/">Contact</a>
+    <a class="portal-nav" href="../client-portal/">Client Portal</a>
+  </div>
+  <a class="btn" href="../contact/">Request a quote</a>
+</nav></div></div>
+
+<main>
+  <header class="portal-hero"><div class="portal-wrap">
+    <div class="eyebrow">HAR Technologies / Client area</div>
+    <h1>Your projects. <span>In one place.</span></h1>
+    <p class="portal-lead">Sign in to review project progress, communicate with our team and manage your workspace.</p>
+  </div></header>
+
+  <section class="portal-wrap" style="padding-bottom:50px">
+    <div id="portalStatus" role="status" aria-live="polite"></div>
+
+    <div id="authView" class="portal-grid">
+      <section class="portal-card">
+        <div class="eyebrow">Customer access</div>
+        <h2>Welcome back.</h2>
+        <p class="portal-muted">Sign in to access your private HAR Technologies workspace.</p>
+        <form id="loginForm" class="portal-form">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+          <button class="portal-btn" type="submit">Sign in</button>
+        </form>
+        <p class="portal-note">Forgot your password? Contact HAR Technologies support for assistance.</p>
+      </section>
+
+      <section class="portal-card">
+        <div class="eyebrow">New customer</div>
+        <h2>Create your account.</h2>
+        <p class="portal-muted">Register with your email. If email confirmation is enabled, verify your address before signing in.</p>
+        <form id="signupForm" class="portal-form">
+          <label for="signupName">Full name</label>
+          <input id="signupName" autocomplete="name" required maxlength="100" placeholder="Your full name">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+          <button class="portal-btn" type="submit">Create customer account</button>
+        </form>
+        <div class="portal-notice">Registering creates a customer account only. It does not grant administrator access.</div>
+      </section>
+    </div>
+
+    <div id="workspaceView" class="portal-hidden">
+      <div class="portal-shell">
+        <aside class="portal-side">
+          <div class="eyebrow" style="padding:8px 12px">Your workspace</div>
+          <button class="active" data-portal-tab="overview">Overview</button>
+          <button data-portal-tab="projects">My projects</button>
+          <button data-portal-tab="messages">Messages</button>
+          <button data-portal-tab="notifications">Notifications</button>
+          <button data-portal-tab="account">Account</button>
+          <button id="adminNav" data-portal-tab="admin" class="portal-hidden">Admin panel</button>
+          <button id="signOutBtn">Sign out</button>
+        </aside>
+
+        <div class="portal-card portal-content">
+          <div class="portal-topline">
+            <div><div class="eyebrow" id="workspaceLabel">Customer dashboard</div><h2 id="welcomeTitle">Welcome.</h2></div>
+            <span class="portal-status" id="roleBadge">Customer</span>
+          </div>
+
+          <section id="view-overview" class="portal-tab">
+            <p class="portal-muted">A live overview of your HAR Technologies workspace.</p>
+            <div class="portal-stats">
+              <div class="portal-stat"><span class="portal-note">Total projects</span><strong id="statTotal">0</strong></div>
+              <div class="portal-stat"><span class="portal-note">In progress</span><strong id="statActive">0</strong></div>
+              <div class="portal-stat"><span class="portal-note">Completed</span><strong id="statCompleted">0</strong></div>
+            </div>
+            <div class="portal-section"><h3>Recent projects</h3><div id="recentProjects" class="portal-list"></div></div>
+          </section>
+
+          <section id="view-projects" class="portal-tab portal-hidden">
+            <div class="eyebrow">Workspace</div><h2>My projects</h2>
+            <div id="projectsList" class="portal-list"></div>
+          </section>
+
+          <section id="view-messages" class="portal-tab portal-hidden">
+            <div class="eyebrow">Communication</div><h2>Project messages</h2>
+            <form id="messageForm" class="portal-form">
+              <label for="messageProject">Project</label><select id="messageProject" required></select>
+              <label for="messageText">Message</label><textarea id="messageText" rows="4" maxlength="3000" required placeholder="Write a message to the HAR Technologies team..."></textarea>
+              <button class="portal-btn" type="submit">Send message</button>
+            </form>
+            <div id="messagesList" class="portal-list portal-section"></div>
+          </section>
+
+          <section id="view-notifications" class="portal-tab portal-hidden">
+            <div class="eyebrow">Updates</div><h2>Notifications</h2><div id="notificationsList" class="portal-list"></div>
+          </section>
+
+          <section id="view-account" class="portal-tab portal-hidden">
+            <div class="eyebrow">Your details</div><h2>Account information</h2>
+            <form id="profileForm" class="portal-form">
+              <label for="profileName">Full name</label><input id="profileName" maxlength="100">
+              <label for="profilePhone">Phone</label><input id="profilePhone" maxlength="40" placeholder="Optional">
+              <label for="profileEmail">Email address</label><input id="profileEmail" disabled>
+              <button class="portal-btn" type="submit">Save profile</button>
+            </form>
+          </section>
+
+          <section id="view-admin" class="portal-tab portal-hidden">
+            <div class="eyebrow">Administration</div><h2>Admin control panel</h2>
+            <p class="portal-muted">Manage customer projects. Administrator access is determined by the protected profile role in Supabase.</p>
+            <div class="portal-divider"></div>
+            <h3>Create a project</h3>
+            <form id="createProjectForm" class="portal-form">
+              <label for="projectClient">Customer</label><select id="projectClient" required></select>
+              <label for="projectTitle">Project title</label><input id="projectTitle" required maxlength="160" placeholder="e.g. Business website">
+              <label for="projectDescription">Description</label><textarea id="projectDescription" rows="3" maxlength="3000" placeholder="Project scope and next steps"></textarea>
+              <label for="projectStatus">Initial status</label>
+              <select id="projectStatus"><option value="pending">Pending</option><option value="in_progress">In progress</option><option value="review">Review</option><option value="completed">Completed</option></select>
+              <button class="portal-btn" type="submit">Create project</button>
+            </form>
+            <div class="portal-divider"></div>
+            <h3>All projects</h3><div id="adminProjectsList" class="portal-list"></div>
+            <div class="portal-divider"></div>
+            <h3>Customer directory</h3><div id="customerDirectory" class="portal-table-wrap"></div>
+          </section>
+        </div>
+      </div>
+      <p class="portal-note" style="margin-top:16px">Your access is protected by Supabase authentication and database Row Level Security. Never share your password or sign-in verification links.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="portal-footer"><div class="portal-wrap">© <span class="year"></span> HAR Technologies. All rights reserved. <span style="float:right">Digital Solutions for a Smarter World</span></div></footer>
+
+<script src="../assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../portal.js"></script>
+</body>
+</html>

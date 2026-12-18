@@ -61,6 +61,14 @@
           <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
           <button class="portal-btn" type="submit">Create customer account</button>
         </form>
+        <div class="portal-divider"></div>
+        <div class="eyebrow">Confirmation help</div>
+        <p class="portal-note">Already registered but the confirmation link sent you to an old address? Request a fresh confirmation email for the current HAR website.</p>
+        <form id="resendConfirmationForm" class="portal-form">
+          <label for="resendEmail">Email address</label>
+          <input id="resendEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+          <button class="portal-btn secondary" type="submit">Resend confirmation email</button>
+        </form>
         <div class="portal-notice">Registering creates a customer account only. It does not grant administrator access.</div>
       </section>
     </div>

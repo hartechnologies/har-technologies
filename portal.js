@@ -5,6 +5,8 @@
 
   const SUPABASE_URL = "https://rqxnnnbusotuqnmcuspj.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Am6POj9y6j1igc0bjt1EXg_ePoX2Vbs";
+  // Always send confirmation emails back to the current HAR client portal.
+  const AUTH_REDIRECT_URL = "https://hartechnologies.github.io/client-portal/";
 
   const $ = (id) => document.getElementById(id);
   const statusBox = $("portalStatus");
@@ -285,7 +287,10 @@
       const { data, error } = await client.auth.signUp({
         email: $("signupEmail").value.trim(),
         password: $("signupPassword").value,
-        options: { data: { full_name: $("signupName").value.trim() } }
+        options: {
+          emailRedirectTo: AUTH_REDIRECT_URL,
+          data: { full_name: $("signupName").value.trim() }
+        }
       });
       if (error) throw error;
       if (data.session) {
@@ -297,6 +302,27 @@
     } catch (error) {
       showStatus(error.message || "Registration failed.", "error");
     } finally { setBusy(form, false); }
+  });
+
+  $("resendConfirmationForm")?.addEventListener("submit", async (event) => {
+    event.preventDefault(); clearStatus();
+    const form = event.currentTarget;
+    setBusy(form, true);
+    try {
+      const email = $("resendEmail").value.trim();
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: AUTH_REDIRECT_URL }
+      });
+      if (error) throw error;
+      form.reset();
+      showStatus("If this account is awaiting confirmation, a fresh email has been sent. Open the newest email and use its confirmation button.");
+    } catch (error) {
+      showStatus(error.message || "Could not resend the confirmation email.", "error");
+    } finally {
+      setBusy(form, false);
+    }
   });
 
   $("signOutBtn")?.addEventListener("click", async () => {

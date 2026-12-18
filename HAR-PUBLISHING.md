@@ -7,7 +7,13 @@
 - Tagline: **Ideas • Innovation • Impact**
 
 ## Current publishing platform
-The site currently uses GitHub Pages from the repository's `main` branch and repository root. Merging approved changes into `main` triggers the Pages deployment. No customer data or Supabase schema is stored in the static website files.
+The live site is published with GitHub Pages from the `main` branch and repository root.
+
+- Repository: [`tqtechnologies7-boop/har-technologies`](https://github.com/tqtechnologies7-boop/har-technologies)
+- Canonical website: [https://tqtechnologies7-boop.github.io/har-technologies/](https://tqtechnologies7-boop.github.io/har-technologies/)
+- Publishing workflow: GitHub Pages build and deployment workflow
+
+Merging website changes into `main` triggers a Pages deployment. Check the latest Actions run before announcing a release. The repository's current Pages project path is `/har-technologies/`; if the repository is renamed again, update the absolute URLs in `README.md`, `sitemap.xml`, and `robots.txt`.
 
 ## Canonical public routes
 - Home: `/`
@@ -30,17 +36,14 @@ The site currently uses GitHub Pages from the repository's `main` branch and rep
 - `/services/website-development/`
 
 ## Legacy URLs
-Old `.html` pages are lightweight redirects to the new routes. Keep them until search engines and customer bookmarks have moved to the new URLs.
+Old `.html` pages are lightweight redirects to the canonical routes. Keep them until search engines and customer bookmarks have moved to the new URLs.
 
 ## Customer systems
-- The admin dashboard and customer portal now have canonical clean routes.
+- The admin dashboard and customer portal use the canonical clean routes.
+- Supabase project display name: **HAR Technologies's Project**.
 - Supabase project reference, API URL, publishable key, authentication users, tables, RLS policies and customer/project records remain unchanged.
+- The project is in the healthy active state at the last verification.
 - Existing WhatsApp enquiry flow remains active.
 
-## Repository and URL limitation
-The GitHub repository is still named `tq-technologies`, so the public GitHub Pages URL still contains that slug. The connected GitHub actions can edit files and branches but do not expose the repository Settings rename operation. To change the Pages URL to a HAR-named path, the repository owner must rename the repository in GitHub **Settings → General → Repository name**. After that change, update the absolute URLs in `sitemap.xml` and `robots.txt`. The route pages use relative asset and internal links, so their route structure does not depend on the repository slug.
-
-A custom domain such as `hartechnologies.com` is not configured because no domain was supplied or verified. Add a domain only after it is registered and DNS access is available.
-
-## Supabase project label
-Supabase project display name remains `TQ-Technologies's Project`. The connected Supabase tools do not expose a project rename action. The project owner can change the display name in Supabase Dashboard → Project Settings → General. Do not change the project reference or API credentials as part of a visual/name rebrand.
+## Domain and hosting
+GitHub Pages is the current host. A custom domain is not configured. Do not publish a custom-domain URL until the domain is registered, DNS is configured, and GitHub Pages verifies it.

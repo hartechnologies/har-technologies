@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tqtechnologies7-boop.github.io/har-technologies/sitemap.xml
+Sitemap: https://hartechnologies.github.io/sitemap.xml

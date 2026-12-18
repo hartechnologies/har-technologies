@@ -18,12 +18,13 @@ nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
 </main>
 <script>
 (function(){
- const parts=location.pathname.split("/").filter(Boolean);
- const isGithubPages=location.hostname.endsWith("github.io");
- const base=isGithubPages && parts.length?"/"+parts[0]+"/":"/";
- document.getElementById("homeLink").href=base;
- document.getElementById("servicesLink").href=base+"services/";
- document.getElementById("contactLink").href=base+"contact/";
+  const parts=location.pathname.split("/").filter(Boolean);
+  // Keep the existing project-site links working until the repository is renamed.
+  // The future user-site root uses / after hartechnologies.github.io is published.
+  const base=parts[0]==="har-technologies"?"/har-technologies/":"/";
+  document.getElementById("homeLink").href=base;
+  document.getElementById("servicesLink").href=base+"services/";
+  document.getElementById("contactLink").href=base+"contact/";
 })();
 </script>
 </body></html>

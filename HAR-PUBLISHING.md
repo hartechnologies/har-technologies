@@ -6,14 +6,18 @@
 - Name expansion: **Haidar Ali Renaissance**
 - Tagline: **Ideas • Innovation • Impact**
 
+## GitHub account and target website
+- GitHub username: `hartechnologies` (confirmed changed)
+- Existing repository: [`hartechnologies/har-technologies`](https://github.com/hartechnologies/har-technologies)
+- Target user-site repository name: `hartechnologies.github.io`
+- Target canonical website: [https://hartechnologies.github.io/](https://hartechnologies.github.io/)
+
+**One manual GitHub setting remains:** open [Repository Settings](https://github.com/hartechnologies/har-technologies/settings), select **General**, change **Repository name** to `hartechnologies.github.io`, and save. GitHub Pages will then publish this repository as the account root user site. Confirm Pages is enabled on `main` / root and check the deployment run.
+
+Until that repository rename is completed, the current project URL remains [https://hartechnologies.github.io/har-technologies/](https://hartechnologies.github.io/har-technologies/). The final root URL is not live yet.
+
 ## Current publishing platform
-The live site is published with GitHub Pages from the `main` branch and repository root.
-
-- Repository: [`tqtechnologies7-boop/har-technologies`](https://github.com/tqtechnologies7-boop/har-technologies)
-- Canonical website: [https://tqtechnologies7-boop.github.io/har-technologies/](https://tqtechnologies7-boop.github.io/har-technologies/)
-- Publishing workflow: GitHub Pages build and deployment workflow
-
-Merging website changes into `main` triggers a Pages deployment. Check the latest Actions run before announcing a release. The repository's current Pages project path is `/har-technologies/`; if the repository is renamed again, update the absolute URLs in `README.md`, `sitemap.xml`, and `robots.txt`.
+The site uses GitHub Pages from the `main` branch and repository root. Merging website changes into `main` triggers a Pages deployment. Do not announce the root URL as live until the repository rename and successful Pages deployment are verified.
 
 ## Canonical public routes
 - Home: `/`
@@ -36,14 +40,12 @@ Merging website changes into `main` triggers a Pages deployment. Check the lates
 - `/services/website-development/`
 
 ## Legacy URLs
-Old `.html` pages are lightweight redirects to the canonical routes. Keep them until search engines and customer bookmarks have moved to the new URLs.
+Old `.html` pages remain lightweight redirects to the clean routes. The 404 page recognizes the existing project path and the future root user-site path.
 
 ## Customer systems
-- The admin dashboard and customer portal use the canonical clean routes.
-- Supabase project display name: **HAR Technologies's Project**.
+- Supabase project name: **HAR Technologies's Project**.
 - Supabase project reference, API URL, publishable key, authentication users, tables, RLS policies and customer/project records remain unchanged.
-- The project is in the healthy active state at the last verification.
 - Existing WhatsApp enquiry flow remains active.
 
 ## Domain and hosting
-GitHub Pages is the current host. A custom domain is not configured. Do not publish a custom-domain URL until the domain is registered, DNS is configured, and GitHub Pages verifies it.
+GitHub Pages is the current host. No separate custom domain is configured.

@@ -1,5 +1,5 @@
 document.querySelectorAll(".year").forEach(el=>el.textContent=new Date().getFullYear());
-const routeNames=new Set(["services","about","portfolio","contact","client-portal","admin"]);
+const routeNames=new Set(["services","about","portfolio","updates","contact","client-portal","admin"]);
 const routeParts=location.pathname.split("/").filter(Boolean);
 if(routeParts.length && !routeNames.has(routeParts[0])) routeParts.shift();
 const current=routeParts[0]||"index";

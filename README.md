@@ -10,6 +10,7 @@
 
 - Home: `/`
 - Services: `/services/`
+- Updates & posts: `/updates/`
 - About: `/about/`
 - Portfolio: `/portfolio/`
 - Contact: `/contact/`

@@ -4,61 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Secure customer project portal for HAR Technologies.">
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#ffffff">
   <title>Client Portal | HAR Technologies</title>
 <link rel="icon" type="image/svg+xml" href="../assets/har-logo.svg">
   <link rel="stylesheet" href="../assets/style.css">
-  <style>
-    :root{--portal-bg:#101114;--portal-card:#191b20;--portal-line:#30333b;--portal-gold:#e4bd65;--portal-muted:#aeb4c0}
-    body{background:var(--portal-bg);color:#f5f5f6}
-    .portal-wrap{width:min(1120px,calc(100% - 36px));margin:auto}
-    .portal-hero{padding:64px 0 30px}
-    .portal-hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;max-width:850px;margin:12px 0}
-    .portal-hero h1 span{color:var(--portal-gold)}
-    .portal-lead,.portal-muted{color:var(--portal-muted);line-height:1.7}
-    .portal-card{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:18px;padding:26px}
-    .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .portal-form{display:grid;gap:10px;margin-top:18px}
-    .portal-form label{font-size:.9rem;color:#d8dbe2}
-    .portal-form input,.portal-form textarea,.portal-form select{width:100%;box-sizing:border-box;background:#101216;border:1px solid #3a3e48;color:#fff;border-radius:10px;padding:13px;font:inherit}
-    .portal-form input:focus,.portal-form textarea:focus,.portal-form select:focus{outline:2px solid #b38b3f;border-color:transparent}
-    .portal-btn{border:0;border-radius:999px;background:linear-gradient(110deg,#f0d184,#bd8d35);color:#17130b;font-weight:750;padding:12px 19px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .portal-btn.secondary{background:#252830;color:#f3f3f4;border:1px solid #414550}
-    .portal-btn:disabled{opacity:.55;cursor:not-allowed}
-    .portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-    .portal-notice{padding:13px 15px;border:1px solid #66552e;background:#302817;color:#f0d99f;border-radius:12px;line-height:1.5;margin-top:15px}
-    .portal-error{padding:12px 14px;border:1px solid #7c3b43;background:#351d22;color:#ffc4c9;border-radius:10px;margin-top:12px}
-    .portal-success{padding:12px 14px;border:1px solid #32664b;background:#182c22;color:#b8f0cb;border-radius:10px;margin-top:12px}
-    .portal-hidden{display:none!important}
-    .portal-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
-    .portal-side{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:16px;padding:12px;position:sticky;top:18px}
-    .portal-side button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#d5d8df;padding:12px;border-radius:9px;cursor:pointer;font:inherit}
-    .portal-side button.active,.portal-side button:hover{background:#2a2b2d;color:var(--portal-gold)}
-    .portal-content{min-width:0}
-    .portal-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .portal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
-    .portal-stat{background:#121419;border:1px solid var(--portal-line);border-radius:13px;padding:16px}
-    .portal-stat strong{display:block;font-size:1.8rem;margin-top:7px}
-    .portal-project,.portal-message,.portal-notification{background:#121419;border:1px solid var(--portal-line);border-radius:13px;padding:16px;margin-top:12px}
-    .portal-project-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-    .portal-status{font-size:.78rem;padding:5px 9px;border-radius:999px;background:#292b30;color:#e9cf91}
-    .portal-list{display:grid;gap:10px}
-    .portal-table-wrap{overflow-x:auto}
-    .portal-table{width:100%;border-collapse:collapse;min-width:580px}
-    .portal-table th,.portal-table td{text-align:left;padding:12px;border-bottom:1px solid var(--portal-line);font-size:.9rem}
-    .portal-table th{color:#c9ad70}
-    .portal-note{font-size:.84rem;color:var(--portal-muted);line-height:1.55}
-    .portal-empty{padding:22px;text-align:center;border:1px dashed #454954;border-radius:12px;color:var(--portal-muted);margin-top:14px}
-    .portal-message small{display:block;color:var(--portal-muted);margin-top:7px}
-    .portal-message p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-    .portal-section{margin-top:22px}
-    .portal-divider{height:1px;background:var(--portal-line);margin:22px 0}
-    .portal-footer{padding:30px 0;color:var(--portal-muted);font-size:.85rem}
-    @media(max-width:760px){.portal-grid,.portal-shell{grid-template-columns:1fr}.portal-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.portal-stats{grid-template-columns:1fr}.portal-card{padding:19px}}
-  </style>
+  <link rel="stylesheet" href="../assets/har-public.css?v=20261218">
+  <link rel="stylesheet" href="../assets/har-portal.css?v=20261218">
 <meta name="color-scheme" content="light">
 </head>
-<body>
+<body class="public-site portal-page">
 <div class="top"><div class="wrap"><nav>
   <a class="brand" href="../"><img class="brand-logo" src="../assets/har-logo.svg" alt="H.A.R."><span class="brand-name">TECHNOLOGIES</span></a>
   <div class="links">
@@ -76,7 +30,7 @@
     <p class="portal-lead">Sign in to review project progress, communicate with our team and manage your workspace.</p>
   </div></header>
 
-  <section class="portal-wrap" style="padding-bottom:50px">
+  <section class="portal-wrap portal-access-section">
     <div id="portalStatus" role="status" aria-live="polite"></div>
 
     <div id="authView" class="portal-grid">

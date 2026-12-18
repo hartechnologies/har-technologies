@@ -3,7 +3,7 @@
   <h1>HAR Technologies</h1>
   <p><strong>Ideas • Innovation • Impact</strong></p>
   <p>Digital services, custom software, automation, AI and creative technology.</p>
-  <p><a href="https://tqtechnologies7-boop.github.io/tq-technologies/">Open the website</a></p>
+  <p><a href="https://tqtechnologies7-boop.github.io/har-technologies/">Open the website</a></p>
 </div>
 
 ## Website routes
@@ -29,7 +29,7 @@
 
 ## Technology and publishing
 
-The public website is a static HTML/CSS/JavaScript site published with GitHub Pages from the `main` branch. The admin dashboard and customer portal connect to the existing Supabase project using its browser publishable key; all database access remains protected by Row Level Security.
+The public website is a static HTML/CSS/JavaScript site published with GitHub Pages from the `main` branch and repository root. The canonical website address is [https://tqtechnologies7-boop.github.io/har-technologies/](https://tqtechnologies7-boop.github.io/har-technologies/). The admin dashboard and customer portal connect to the existing Supabase project using its browser publishable key; all database access remains protected by Row Level Security.
 
 See [HAR-PUBLISHING.md](HAR-PUBLISHING.md) for route and deployment notes, and [BRAND-GUIDE.md](BRAND-GUIDE.md) for the visual identity.
 
